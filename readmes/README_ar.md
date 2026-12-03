@@ -1,8 +1,10 @@
+# OpenList-Worker
+
 <div align="center">
   <img src="https://raw.githubusercontent.com/OpenListTeam/Logo/main/logo.svg" width="128" height="128" alt="logo" />
 
   <p><em>OpenList هي أداة غنية بالميزات لعرض الأدلة، تدعم تركيب العشرات من الأقراص السحابية مع المعاينة والتنزيل ومشاركة الملفات والمزيد</em></p>
-  <p>هذا المستودع هو المنفذ الرسمي TypeScript + Serverless لمشروع <a href="https://github.com/OpenListTeam/OpenList">OpenListTeam/OpenList</a></p>
+  <p>هذه نسخة متفرعة من <a href="https://github.com/OpenListTeam/OpenList-Worker">OpenListTeam/OpenList-Worker</a>، وهو الإصدار الرسمي من OpenList بلغة TypeScript للبيئات عديمة الخوادم. تشير شارات الحالة وروابط النشر إلى المشروع الأصلي.</p>
   <p>يعمل على Cloudflare Workers / EdgeOne Cloud Function / Alibaba Cloud ESA</p>
 
 <a href="https://github.com/OpenListTeam/OpenList-Worker/blob/main/LICENSE"><img src="https://img.shields.io/github/license/OpenListTeam/OpenList-Worker" alt="License" /></a>
@@ -21,7 +23,7 @@
 
 [Português](README_pt.md) | [Русский](README_ru.md) | العربية | [Italiano](README_it.md) | [हिन्दी](README_hi.md) | [Español](README_es.md)
 
-[المشروع الأصلي](https://github.com/OpenListTeam/OpenList) · [دليل المساهمة](https://github.com/OpenListTeam/OpenList-Worker/blob/main/CONTRIBUTING.md) · [مدونة السلوك](https://github.com/OpenListTeam/OpenList-Worker/blob/main/CODE_OF_CONDUCT.md) · [الترخيص](./LICENSE)
+[المشروع الأصلي](https://github.com/OpenListTeam/OpenList) · [دليل المساهمة](https://github.com/OpenListTeam/OpenList-Worker/blob/main/CONTRIBUTING.md) · [الترخيص](../LICENSE)
 
 [🌎 العرض العالمي](https://new.oplist.org) 　|　 [🇨🇳 عرض الصين](https://new.oplist.org.cn)
 
@@ -57,7 +59,7 @@ OpenList-Worker هو المنفذ الرسمي TypeScript + Serverless لمشر�
 
 ### تجميع التخزين
 
-**78 برنامج تشغيل تخزين** مدمجًا، جاهزة لتركيب خلفيات تخزين متنوعة:
+**برامج تشغيل تخزين** مدمجة، جاهزة لتركيب خلفيات تخزين متنوعة:
 
 - **الأقراص السحابية المحلية**: Aliyundrive (Open/Share)، Quark (Open/UC TV)، Baidu Netdisk (الألبوم)، 115 (Open/Share)، 123 Pan (Open/Share)، Tianyi Cloud (189/PC/TV)، China Mobile Cloud (139/Hecaiyun)، Wopan، Thunder، Tencent Weiyun، Lanzou، PikPak (Share)، Doubao، Guangyapan، Chaoxing Group، Lenovo NAS Share، Teambition، WPS Cloud، Alibaba Docs، HalalCloud، MediaTrack وغيرها
 - **الأقراص السحابية الدولية**: Google Drive (الألبوم)، OneDrive (App/ShareLink)، Dropbox، MEGA، MediaFire، Proton Drive، Yandex Disk، Degoo، Bunny Storage، TeraBox وغيرها
@@ -88,7 +90,7 @@ OpenList-Worker هو المنفذ الرسمي TypeScript + Serverless لمشر�
 ### النشر على المنصات
 
 - **منصات التشغيل**: Cloudflare Workers وTencent Cloud EdgeOne Makers وVercel وServerless وبيئات حاويات Node.js.
-- **تخزين البيانات**: Cloudflare D1 (SQLite) كأساس، مع دعم MySQL وMariaDB وPostgreSQL وSQL Server.
+- **تخزين البيانات**: Cloudflare D1 (SQLite) كأساس، مع دعم MySQL (Node.js).
 - **الذاكرة المؤقتة الدائمة**: Cloudflare KV / EdgeOne Blob (اختياري) لحفظ الإعدادات والتخزين المؤقت.
 - **النشر بنقرة واحدة**: دعم أزرار النشر بنقرة واحدة + التهيئة على EdgeOne وCloudflare Workers ومنصات أخرى.
 
@@ -98,7 +100,7 @@ OpenList-Worker هو المنفذ الرسمي TypeScript + Serverless لمشر�
 
 ### المتطلبات الأساسية
 
-- Node.js 18+ (يُوصى باستخدام pnpm)
+- Node.js 22.13+ (يُوصى باستخدام pnpm)
 - حساب Cloudflare (للنشر على Workers)
 
 ### التطوير المحلي
@@ -134,15 +136,15 @@ pnpm run deploy:worker
 
 - **بيئة التشغيل**: Cloudflare Workers (Edge Computing)
 - **إطار الويب**: Hono.js
-- **قاعدة البيانات**: Cloudflare D1 (SQLite) / تدعم MySQL وMariaDB وPostgreSQL وSQL Server
+- **قاعدة البيانات**: Cloudflare D1 (SQLite) / تدعم MySQL (Node.js)
 - **الذاكرة المؤقتة**: Cloudflare KV (اختياري)
 - **اللغة**: TypeScript
 - **أدوات البناء**: Wrangler وesbuild
 
 ### الواجهة الأمامية
 
-- **الإطار**: React 19 + TypeScript
-- **مكتبات الواجهة**: Ant Design / Material-UI
+- **الإطار**: SolidJS + TypeScript
+- **مكتبات الواجهة**: Hope UI
 - **أداة البناء**: Vite
 
 ---

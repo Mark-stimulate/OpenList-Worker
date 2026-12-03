@@ -1,8 +1,10 @@
+# OpenList-Worker
+
 <div align="center">
   <img src="https://raw.githubusercontent.com/OpenListTeam/Logo/main/logo.svg" width="128" height="128" alt="logo" />
 
   <p><em>OpenList는 다양한 기능을 갖춘 디렉터리 목록 도구로, 수십 가지 클라우드 드라이브 마운트와 파일 미리보기/다운로드/공유 등을 지원합니다</em></p>
-  <p>이 저장소는 공식 <a href="https://github.com/OpenListTeam/OpenList">OpenListTeam/OpenList</a> 프로젝트의 TypeScript + Serverless 아키텍처 포팅 버전입니다</p>
+  <p>이 저장소는 OpenList의 공식 서버리스 TypeScript 포트인 <a href="https://github.com/OpenListTeam/OpenList-Worker">OpenListTeam/OpenList-Worker</a>의 포크입니다. 배지와 배포 버튼은 업스트림 프로젝트를 가리킵니다.</p>
   <p>Cloudflare Workers / EdgeOne Cloud Function / Alibaba Cloud ESA에서 실행됩니다</p>
 
 <a href="https://github.com/OpenListTeam/OpenList-Worker/blob/main/LICENSE"><img src="https://img.shields.io/github/license/OpenListTeam/OpenList-Worker" alt="License" /></a>
@@ -21,7 +23,7 @@
 
 [Português](README_pt.md) | [Русский](README_ru.md) | [العربية](README_ar.md) | [Italiano](README_it.md) | [हिन्दी](README_hi.md) | [Español](README_es.md)
 
-[업스트림 프로젝트](https://github.com/OpenListTeam/OpenList) · [기여 가이드](https://github.com/OpenListTeam/OpenList-Worker/blob/main/CONTRIBUTING.md) · [행동 강령](https://github.com/OpenListTeam/OpenList-Worker/blob/main/CODE_OF_CONDUCT.md) · [라이선스](./LICENSE)
+[업스트림 프로젝트](https://github.com/OpenListTeam/OpenList) · [기여 가이드](https://github.com/OpenListTeam/OpenList-Worker/blob/main/CONTRIBUTING.md) · [라이선스](../LICENSE)
 
 [🌎 글로벌 데모](https://new.oplist.org) 　|　 [🇨🇳 중국 데모](https://new.oplist.org.cn)
 
@@ -57,7 +59,7 @@ OpenList-Worker는 공식 [OpenListTeam/OpenList](https://github.com/OpenListTea
 
 ### 스토리지 집계
 
-**78개의 스토리지 드라이버**를 내장하여 다양한 스토리지 백엔드를 즉시 마운트할 수 있습니다：
+**다양한 스토리지 드라이버**를 내장하여 다양한 스토리지 백엔드를 즉시 마운트할 수 있습니다：
 
 - **국내 클라우드 드라이브**：Aliyundrive（오픈 플랫폼/공유）、Quark（오픈 플랫폼/UC TV）、Baidu Netdisk（앨범）、115（오픈 플랫폼/공유）、123 Pan（오픈 플랫폼/공유）、Tianyi Cloud（189/PC/TV）、China Mobile Cloud（139/Hecaiyun）、Wopan、Thunder、Tencent Weiyun、Lanzou、PikPak（공유）、Doubao、Guangyapan、Chaoxing Group、Lenovo NAS 공유、Teambition、WPS Cloud、Alibaba Docs、HalalCloud、MediaTrack 등
 - **국제 클라우드 드라이브**：Google Drive（앨범）、OneDrive（앱/공유 링크）、Dropbox、MEGA、MediaFire、Proton Drive、Yandex Disk、Degoo、Bunny Storage、TeraBox 등
@@ -88,7 +90,7 @@ OpenList-Worker는 공식 [OpenListTeam/OpenList](https://github.com/OpenListTea
 ### 플랫폼 배포
 
 - **실행 플랫폼**：Cloudflare Workers、Tencent Cloud EdgeOne Makers、Vercel、Serverless、Node.js 컨테이너 환경.
-- **데이터 스토리지**：Cloudflare D1（SQLite）을 주로 사용하며 MySQL、MariaDB、PostgreSQL、SQL Server도 지원.
+- **데이터 스토리지**：Cloudflare D1（SQLite）을 주로 사용하며 MySQL (Node.js)도 지원.
 - **영속 캐시**：Cloudflare KV / EdgeOne Blob（선택）. 설정 영속화 및 캐시에 사용.
 - **원클릭 배포**：EdgeOne、Cloudflare Workers 등 플랫폼에서 원클릭 배포 버튼 + 초기화 지원.
 
@@ -98,7 +100,7 @@ OpenList-Worker는 공식 [OpenListTeam/OpenList](https://github.com/OpenListTea
 
 ### 사전 요구 사항
 
-- Node.js 18+（pnpm 권장）
+- Node.js 22.13+（pnpm 권장）
 - Cloudflare 계정（Workers 배포용）
 
 ### 로컬 개발
@@ -134,15 +136,15 @@ pnpm run deploy:worker
 
 - **실행 환경**：Cloudflare Workers（Edge Computing）
 - **웹 프레임워크**：Hono.js
-- **데이터베이스**：Cloudflare D1（SQLite）/ MySQL、MariaDB、PostgreSQL、SQL Server 지원
+- **데이터베이스**：Cloudflare D1（SQLite）/ MySQL (Node.js) 지원
 - **캐시**：Cloudflare KV（선택）
 - **언어**：TypeScript
 - **빌드 도구**：Wrangler、esbuild
 
 ### 프런트엔드
 
-- **프레임워크**：React 19 + TypeScript
-- **UI 라이브러리**：Ant Design / Material-UI
+- **프레임워크**：SolidJS + TypeScript
+- **UI 라이브러리**：Hope UI
 - **빌드 도구**：Vite
 
 ---

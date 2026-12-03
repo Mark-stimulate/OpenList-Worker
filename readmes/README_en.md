@@ -1,8 +1,10 @@
+# OpenList-Worker
+
 <div align="center">
   <img src="https://raw.githubusercontent.com/OpenListTeam/Logo/main/logo.svg" width="128" height="128" alt="logo" />
 
   <p><em>OpenList is a feature-rich directory listing tool that supports mounting dozens of cloud drives with file preview, download, sharing and more</em></p>
-  <p>This repository is the official TypeScript + Serverless port of <a href="https://github.com/OpenListTeam/OpenList">OpenListTeam/OpenList</a></p>
+  <p>This is a fork of <a href="https://github.com/OpenListTeam/OpenList-Worker">OpenListTeam/OpenList-Worker</a>, the official serverless TypeScript port of OpenList. Badges and deployment buttons refer to the upstream project.</p>
   <p>Runs on Cloudflare Workers / EdgeOne Cloud Function / Alibaba Cloud ESA</p>
 
 <a href="https://github.com/OpenListTeam/OpenList-Worker/blob/main/LICENSE"><img src="https://img.shields.io/github/license/OpenListTeam/OpenList-Worker" alt="License" /></a>
@@ -21,7 +23,7 @@ English | [简体中文](../README.md) | [繁體中文](README_zh-TW.md) | [日�
 
 [Português](README_pt.md) | [Русский](README_ru.md) | [العربية](README_ar.md) | [Italiano](README_it.md) | [हिन्दी](README_hi.md) | [Español](README_es.md)
 
-[Upstream project](https://github.com/OpenListTeam/OpenList) · [Contributing](https://github.com/OpenListTeam/OpenList-Worker/blob/main/CONTRIBUTING.md) · [Code of conduct](https://github.com/OpenListTeam/OpenList-Worker/blob/main/CODE_OF_CONDUCT.md) · [License](../LICENSE)
+[Upstream project](https://github.com/OpenListTeam/OpenList) · [Contributing](https://github.com/OpenListTeam/OpenList-Worker/blob/main/CONTRIBUTING.md) · [License](../LICENSE)
 
 [🌎 Global Demo](https://new.oplist.org) 　|　 [🇨🇳 China Demo](https://new.oplist.org.cn)
 
@@ -57,7 +59,7 @@ OpenList-Worker is the official TypeScript + Serverless port of [OpenListTeam/Op
 
 ### Storage Aggregation
 
-Built-in **78 storage drivers**, ready to mount various storage backends out of the box:
+Built-in **storage drivers**, ready to mount various storage backends out of the box:
 
 - **Domestic cloud drives**: Aliyundrive (Open/Share), Quark (Open/UC TV), Baidu Netdisk (Album), 115 (Open/Share), 123 Pan (Open/Share), Tianyi Cloud (189/PC/TV), China Mobile Cloud (139/Hecaiyun), Wopan, Thunder, Tencent Weiyun, Lanzou, PikPak (Share), Doubao, Guangyapan, Chaoxing Group, Lenovo NAS Share, Teambition, WPS Cloud, Alibaba Docs, HalalCloud, MediaTrack, etc.
 - **International cloud drives**: Google Drive (Album), OneDrive (App/ShareLink), Dropbox, MEGA, MediaFire, Proton Drive, Yandex Disk, Degoo, Bunny Storage, TeraBox, etc.
@@ -88,7 +90,7 @@ In addition to the real storages above, virtual/functional drivers such as `Loca
 ### Platform Deployment
 
 - **Runtime platforms**: Cloudflare Workers, Tencent Cloud EdgeOne Makers, Vercel, Serverless and Node.js container environments.
-- **Data storage**: Cloudflare D1 (SQLite) as primary, also supporting MySQL, MariaDB, PostgreSQL, SQL Server.
+- **Data storage**: Cloudflare D1 (SQLite) as primary, also supporting MySQL (Node.js).
 - **Persistent cache**: Cloudflare KV / EdgeOne Blob (optional) for config persistence and caching.
 - **One-click deploy**: support one-click deploy buttons + initialization on EdgeOne, Cloudflare Workers and other platforms.
 
@@ -98,7 +100,7 @@ In addition to the real storages above, virtual/functional drivers such as `Loca
 
 ### Prerequisites
 
-- Node.js 18+ (pnpm recommended)
+- Node.js 22.13+ (pnpm recommended)
 - A Cloudflare account (for deploying to Workers)
 
 ### Local Development
@@ -134,15 +136,15 @@ pnpm run deploy:worker
 
 - **Runtime**: Cloudflare Workers (Edge Computing)
 - **Web framework**: Hono.js
-- **Database**: Cloudflare D1 (SQLite) / supports MySQL, MariaDB, PostgreSQL, SQL Server
+- **Database**: Cloudflare D1 (SQLite) / supports MySQL (Node.js)
 - **Cache**: Cloudflare KV (optional)
 - **Language**: TypeScript
 - **Build tools**: Wrangler, esbuild
 
 ### Frontend
 
-- **Framework**: React 19 + TypeScript
-- **UI libraries**: Ant Design / Material-UI
+- **Framework**: SolidJS + TypeScript
+- **UI libraries**: Hope UI
 - **Build tool**: Vite
 
 ---
