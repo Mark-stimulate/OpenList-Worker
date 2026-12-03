@@ -1,8 +1,10 @@
+# OpenList-Worker
+
 <div align="center">
   <img src="https://raw.githubusercontent.com/OpenListTeam/Logo/main/logo.svg" width="128" height="128" alt="logo" />
 
   <p><em>OpenList 是一個多功能的目錄列表工具，支援數十種網盤檔案掛載和檔案預覽/下載/分享等功能</em></p>
-  <p>本倉庫是官方 <a href="https://github.com/OpenListTeam/OpenList">OpenListTeam/OpenList</a> 專案的 TypeScript + Serverless 架構移植版</p>
+  <p>本倉庫是 <a href="https://github.com/OpenListTeam/OpenList-Worker">OpenListTeam/OpenList-Worker</a> 的 fork。上游由 OpenList 團隊維護，是 OpenList 的 TypeScript 無伺服器移植版。徽章與部署按鈕指向上游。</p>
   <p>基於 Cloudflare Workers / EdgeOne Cloud Function / Alibaba Cloud ESA 運行</p>
 
 <a href="https://github.com/OpenListTeam/OpenList-Worker/blob/main/LICENSE"><img src="https://img.shields.io/github/license/OpenListTeam/OpenList-Worker" alt="License" /></a>
@@ -21,7 +23,7 @@
 
 [Português](README_pt.md) | [Русский](README_ru.md) | [العربية](README_ar.md) | [Italiano](README_it.md) | [हिन्दी](README_hi.md) | [Español](README_es.md)
 
-[上游專案](https://github.com/OpenListTeam/OpenList) · [貢獻指南](https://github.com/OpenListTeam/OpenList-Worker/blob/main/CONTRIBUTING.md) · [行為準則](https://github.com/OpenListTeam/OpenList-Worker/blob/main/CODE_OF_CONDUCT.md) · [許可證](./LICENSE)
+[上游專案](https://github.com/OpenListTeam/OpenList) · [貢獻指南](https://github.com/OpenListTeam/OpenList-Worker/blob/main/CONTRIBUTING.md) · [許可證](../LICENSE)
 
 [🌎 全球 Demo](https://new.oplist.org) 　|　 [🇨🇳 中國 Demo](https://new.oplist.org.cn)
 
@@ -57,7 +59,7 @@ OpenList-Worker 是官方 [OpenListTeam/OpenList](https://github.com/OpenListTea
 
 ### 儲存聚合
 
-內建 **78 個儲存驅動**，開箱即用地掛載各類儲存後端：
+內建多種儲存驅動，可掛載以下類型的後端。
 
 - **國內網盤**：阿里雲盤（開放平台/分享）、夸克網盤（開放平台/UC TV 版）、百度網盤（相簿）、115 網盤（開放平台/分享）、123 雲盤（開放平台/分享）、天翼雲盤（189/PC/TV）、中國移動雲盤（139/和彩雲）、沃家雲盤、迅雷雲盤、騰訊微雲、藍奏雲、PikPak（分享）、豆包網盤、光亞盤、超星小組網盤、聯想 NAS 分享、Teambition 網盤、WPS 網盤、阿里文件、HalalCloud、MediaTrack 等
 - **國際網盤**：Google Drive（相簿）、OneDrive（應用/分享連結）、Dropbox、MEGA、MediaFire、Proton Drive、Yandex Disk、Degoo、Bunny Storage、TeraBox 等
@@ -88,7 +90,7 @@ OpenList-Worker 是官方 [OpenListTeam/OpenList](https://github.com/OpenListTea
 ### 平台部署
 
 - **運行平台**：Cloudflare Workers、騰訊雲 EdgeOne Makers、Vercel、Serverless 及 Node.js 容器環境。
-- **資料儲存**：Cloudflare D1（SQLite）為主，同時支援 MySQL、MariaDB、PostgreSQL、SQL Server。
+- **資料儲存**：Cloudflare D1（SQLite）為主，同時支援 MySQL (Node.js)。
 - **持久快取**：Cloudflare KV / EdgeOne Blob（可選），用於配置持久化與快取。
 - **一鍵部署**：支援 EdgeOne、Cloudflare Workers 等平台的一鍵部署按鈕+初始化。
 
@@ -98,7 +100,7 @@ OpenList-Worker 是官方 [OpenListTeam/OpenList](https://github.com/OpenListTea
 
 ### 前置要求
 
-- Node.js 18+（推薦使用 pnpm）
+- Node.js 22.13+（推薦使用 pnpm）
 - Cloudflare 帳號（用於部署到 Workers）
 
 ### 本地開發
@@ -134,15 +136,15 @@ pnpm run deploy:worker
 
 - **運行環境**：Cloudflare Workers（Edge Computing）
 - **Web 框架**：Hono.js
-- **資料庫**：Cloudflare D1（SQLite）/ 支援 MySQL、MariaDB、PostgreSQL、SQL Server
+- **資料庫**：Cloudflare D1（SQLite）/ 支援 MySQL (Node.js)
 - **快取**：Cloudflare KV（可選）
 - **語言**：TypeScript
 - **建置工具**：Wrangler、esbuild
 
 ### 前端
 
-- **框架**：React 19 + TypeScript
-- **UI 庫**：Ant Design / Material-UI
+- **框架**：SolidJS + TypeScript
+- **UI 庫**：Hope UI
 - **建置工具**：Vite
 
 ---

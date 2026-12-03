@@ -1,8 +1,10 @@
+# OpenList-Worker
+
 <div align="center">
   <img src="https://raw.githubusercontent.com/OpenListTeam/Logo/main/logo.svg" width="128" height="128" alt="logo" />
 
   <p><em>OpenList 是一个多功能的目录列表工具，支持数十种网盘文件挂载和文件预览/下载/分享等功能</em></p>
-  <p>本仓库是官方 <a href="https://github.com/OpenListTeam/OpenList">OpenListTeam/OpenList</a> 项目的 TypeScript + Serverless 架构移植版</p>
+  <p>本仓库是 <a href="https://github.com/OpenListTeam/OpenList-Worker">OpenListTeam/OpenList-Worker</a> 的 fork。上游由 OpenList 团队维护，是 OpenList 的 TypeScript 无服务器移植版。徽章与部署按钮指向上游。</p>
   <p>基于 Cloudflare Workers / EdgeOne Cloud Function / Alibaba Cloud ESA 运行</p>
 
 <a href="https://github.com/OpenListTeam/OpenList-Worker/blob/main/LICENSE"><img src="https://img.shields.io/github/license/OpenListTeam/OpenList-Worker" alt="License" /></a>
@@ -21,7 +23,7 @@
 
 [Português](readmes/README_pt.md) | [Русский](readmes/README_ru.md) | [العربية](readmes/README_ar.md) | [Italiano](readmes/README_it.md) | [हिन्दी](readmes/README_hi.md) | [Español](readmes/README_es.md)
 
-[上游项目](https://github.com/OpenListTeam/OpenList) · [贡献指南](https://github.com/OpenListTeam/OpenList-Worker/blob/main/CONTRIBUTING.md) · [行为准则](https://github.com/OpenListTeam/OpenList-Worker/blob/main/CODE_OF_CONDUCT.md) · [许可证](./LICENSE)
+[上游项目](https://github.com/OpenListTeam/OpenList) · [贡献指南](https://github.com/OpenListTeam/OpenList-Worker/blob/main/CONTRIBUTING.md) · [许可证](./LICENSE)
 
 [🌎 全球 Demo](https://new.oplist.org) 　|　 [🇨🇳 中国 Demo](https://new.oplist.org.cn)
 
@@ -57,7 +59,7 @@ OpenList-Worker 是官方 [OpenListTeam/OpenList](https://github.com/OpenListTea
 
 ### 存储聚合
 
-内置 **78 个存储驱动**，开箱即用地挂载各类存储后端：
+内置多种存储驱动，可挂载以下类型的后端。
 
 - **国内网盘**：阿里云盘（开放平台/分享）、夸克网盘（开放平台/UC TV 版）、百度网盘（相册）、115 网盘（开放平台/分享）、123 云盘（开放平台/分享）、天翼云盘（189/PC/TV）、中国移动云盘（139/和彩云）、沃家云盘、迅雷云盘、腾讯微云、蓝奏云、PikPak（分享）、豆包网盘、光亚盘、超星小组网盘、联想 NAS 分享、Teambition 网盘、WPS 网盘、阿里文档、HalalCloud、MediaTrack 等
 - **国际网盘**：Google Drive（相册）、OneDrive（应用/分享链接）、Dropbox、MEGA、MediaFire、Proton Drive、Yandex Disk、Degoo、Bunny Storage、TeraBox 等
@@ -87,8 +89,8 @@ OpenList-Worker 是官方 [OpenListTeam/OpenList](https://github.com/OpenListTea
 
 ### 平台部署
 
-- **运行平台**：Cloudflare Workers、腾讯云 EdgeOne Makers、Vercel、Serverless  及 Node.js 容器环境。
-- **数据存储**：Cloudflare D1（SQLite）为主，同时支持 MySQL、MariaDB、PostgreSQL、SQL Server。
+- **运行平台**：Cloudflare Workers、腾讯云 EdgeOne Makers、Vercel、Serverless 及 Node.js 容器环境。
+- **数据存储**：Cloudflare D1（SQLite）为主，同时支持 MySQL (Node.js)。
 - **持久缓存**：Cloudflare KV / EdgeOne Blob（可选），用于配置持久化与缓存。
 - **一键部署**：支持 EdgeOne、Cloudflare Workers 等平台的一键部署按钮+初始化。
 
@@ -98,18 +100,18 @@ OpenList-Worker 是官方 [OpenListTeam/OpenList](https://github.com/OpenListTea
 
 ### 前置要求
 
-- Node.js 18+（推荐使用 pnpm）
+- Node.js 22.13+ 和 pnpm（版本见 [`package.json`](package.json)）
 - Cloudflare 账号（用于部署到 Workers）
 
 ### 本地开发
+
+将 [`.dev.vars.example`](.dev.vars.example) 复制为 `.dev.vars`，配置自有 `JWT_SECRET`，如用 `openssl rand -hex 32` 生成。D1 或 KV 的本地绑定见 [`wrangler.jsonc`](wrangler.jsonc)。
 
 ```bash
 # 1. 安装依赖
 pnpm install
 
-# 2. 编辑 wrangler.jsonc / .env，配置 JWT_SECRET 与存储（KV/D1 在控制台绑定）
-
-# 3. 启动开发服务器（自动拉取官方前端并运行 Worker）
+# 2. 启动开发服务器（自动拉取官方前端并运行 Worker）
 pnpm run dev:unified
 
 # 或仅运行 Worker（不拉取前端）
@@ -134,15 +136,15 @@ pnpm run deploy:worker
 
 - **运行环境**：Cloudflare Workers（Edge Computing）
 - **Web 框架**：Hono.js
-- **数据库**：Cloudflare D1（SQLite）/ 支持 MySQL、MariaDB、PostgreSQL、SQL Server
+- **数据库**：Cloudflare D1（SQLite）/ 支持 MySQL (Node.js)
 - **缓存**：Cloudflare KV（可选）
 - **语言**：TypeScript
 - **构建工具**：Wrangler、esbuild
 
 ### 前端
 
-- **框架**：React 19 + TypeScript
-- **UI 库**：Ant Design / Material-UI
+- **框架**：SolidJS + TypeScript
+- **UI 库**：Hope UI
 - **构建工具**：Vite
 
 ---

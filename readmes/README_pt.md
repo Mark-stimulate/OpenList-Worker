@@ -1,8 +1,10 @@
+# OpenList-Worker
+
 <div align="center">
   <img src="https://raw.githubusercontent.com/OpenListTeam/Logo/main/logo.svg" width="128" height="128" alt="logo" />
 
   <p><em>O OpenList é uma ferramenta de listagem de diretórios rica em recursos que suporta a montagem de dezenas de unidades na nuvem com pré-visualização, download, compartilhamento de arquivos e muito mais</em></p>
-  <p>Este repositório é o port oficial TypeScript + Serverless do projeto <a href="https://github.com/OpenListTeam/OpenList">OpenListTeam/OpenList</a></p>
+  <p>Este repositório é um fork de <a href="https://github.com/OpenListTeam/OpenList-Worker">OpenListTeam/OpenList-Worker</a>, a adaptação oficial do OpenList em TypeScript para ambientes serverless. Os selos e links de implantação apontam para o projeto original.</p>
   <p>Executa no Cloudflare Workers / EdgeOne Cloud Function / Alibaba Cloud ESA</p>
 
 <a href="https://github.com/OpenListTeam/OpenList-Worker/blob/main/LICENSE"><img src="https://img.shields.io/github/license/OpenListTeam/OpenList-Worker" alt="License" /></a>
@@ -21,7 +23,7 @@
 
 Português | [Русский](README_ru.md) | [العربية](README_ar.md) | [Italiano](README_it.md) | [हिन्दी](README_hi.md) | [Español](README_es.md)
 
-[Projeto upstream](https://github.com/OpenListTeam/OpenList) · [Guia de contribuição](https://github.com/OpenListTeam/OpenList-Worker/blob/main/CONTRIBUTING.md) · [Código de conduta](https://github.com/OpenListTeam/OpenList-Worker/blob/main/CODE_OF_CONDUCT.md) · [Licença](./LICENSE)
+[Projeto upstream](https://github.com/OpenListTeam/OpenList) · [Guia de contribuição](https://github.com/OpenListTeam/OpenList-Worker/blob/main/CONTRIBUTING.md) · [Licença](../LICENSE)
 
 [🌎 Demo global](https://new.oplist.org) 　|　 [🇨🇳 Demo China](https://new.oplist.org.cn)
 
@@ -57,7 +59,7 @@ O OpenList-Worker é o port oficial TypeScript + Serverless do projeto [OpenList
 
 ### Agregação de armazenamento
 
-**78 drivers de armazenamento** integrados, prontos para montar vários backends de armazenamento:
+**drivers de armazenamento** integrados, prontos para montar vários backends de armazenamento:
 
 - **Unidades de nuvem domésticas**: Aliyundrive (Open/Share), Quark (Open/UC TV), Baidu Netdisk (Álbum), 115 (Open/Share), 123 Pan (Open/Share), Tianyi Cloud (189/PC/TV), China Mobile Cloud (139/Hecaiyun), Wopan, Thunder, Tencent Weiyun, Lanzou, PikPak (Share), Doubao, Guangyapan, Chaoxing Group, Lenovo NAS Share, Teambition, WPS Cloud, Alibaba Docs, HalalCloud, MediaTrack, etc.
 - **Unidades de nuvem internacionais**: Google Drive (Álbum), OneDrive (App/ShareLink), Dropbox, MEGA, MediaFire, Proton Drive, Yandex Disk, Degoo, Bunny Storage, TeraBox, etc.
@@ -88,7 +90,7 @@ Além dos armazenamentos reais acima, também são fornecidos drivers virtuais/f
 ### Implantação em plataformas
 
 - **Plataformas de execução**: Cloudflare Workers, Tencent Cloud EdgeOne Makers, Vercel, Serverless e ambientes de contêiner Node.js.
-- **Armazenamento de dados**: Cloudflare D1 (SQLite) como principal, também compatível com MySQL, MariaDB, PostgreSQL, SQL Server.
+- **Armazenamento de dados**: Cloudflare D1 (SQLite) como principal, também compatível com MySQL (Node.js).
 - **Cache persistente**: Cloudflare KV / EdgeOne Blob (opcional) para persistência de configuração e cache.
 - **Implantação em um clique**: suporta botões de implantação em um clique + inicialização no EdgeOne, Cloudflare Workers e outras plataformas.
 
@@ -98,7 +100,7 @@ Além dos armazenamentos reais acima, também são fornecidos drivers virtuais/f
 
 ### Pré-requisitos
 
-- Node.js 18+ (pnpm recomendado)
+- Node.js 22.13+ (pnpm recomendado)
 - Uma conta Cloudflare (para implantar no Workers)
 
 ### Desenvolvimento local
@@ -134,15 +136,15 @@ pnpm run deploy:worker
 
 - **Ambiente de execução**: Cloudflare Workers (Edge Computing)
 - **Framework web**: Hono.js
-- **Banco de dados**: Cloudflare D1 (SQLite) / compatível com MySQL, MariaDB, PostgreSQL, SQL Server
+- **Banco de dados**: Cloudflare D1 (SQLite) / compatível com MySQL (Node.js)
 - **Cache**: Cloudflare KV (opcional)
 - **Linguagem**: TypeScript
 - **Ferramentas de build**: Wrangler, esbuild
 
 ### Frontend
 
-- **Framework**: React 19 + TypeScript
-- **Bibliotecas UI**: Ant Design / Material-UI
+- **Framework**: SolidJS + TypeScript
+- **Bibliotecas UI**: Hope UI
 - **Ferramenta de build**: Vite
 
 ---

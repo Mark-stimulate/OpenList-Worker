@@ -1,8 +1,10 @@
+# OpenList-Worker
+
 <div align="center">
   <img src="https://raw.githubusercontent.com/OpenListTeam/Logo/main/logo.svg" width="128" height="128" alt="logo" />
 
   <p><em>OpenList — это многофункциональный инструмент для отображения каталогов, поддерживающий монтирование десятков облачных дисков с предпросмотром, загрузкой, обменом файлами и многим другим</em></p>
-  <p>Этот репозиторий является официальным портом проекта <a href="https://github.com/OpenListTeam/OpenList">OpenListTeam/OpenList</a> на TypeScript + Serverless</p>
+  <p>Этот репозиторий — форк <a href="https://github.com/OpenListTeam/OpenList-Worker">OpenListTeam/OpenList-Worker</a>, официального бессерверного порта OpenList на TypeScript. Значки и ссылки развёртывания ведут в исходный проект.</p>
   <p>Работает на Cloudflare Workers / EdgeOne Cloud Function / Alibaba Cloud ESA</p>
 
 <a href="https://github.com/OpenListTeam/OpenList-Worker/blob/main/LICENSE"><img src="https://img.shields.io/github/license/OpenListTeam/OpenList-Worker" alt="License" /></a>
@@ -21,7 +23,7 @@
 
 [Português](README_pt.md) | Русский | [العربية](README_ar.md) | [Italiano](README_it.md) | [हिन्दी](README_hi.md) | [Español](README_es.md)
 
-[Исходный проект](https://github.com/OpenListTeam/OpenList) · [Руководство по участию](https://github.com/OpenListTeam/OpenList-Worker/blob/main/CONTRIBUTING.md) · [Кодекс поведения](https://github.com/OpenListTeam/OpenList-Worker/blob/main/CODE_OF_CONDUCT.md) · [Лицензия](./LICENSE)
+[Исходный проект](https://github.com/OpenListTeam/OpenList) · [Руководство по участию](https://github.com/OpenListTeam/OpenList-Worker/blob/main/CONTRIBUTING.md) · [Лицензия](../LICENSE)
 
 [🌎 Глобальная демо](https://new.oplist.org) 　|　 [🇨🇳 Демо Китай](https://new.oplist.org.cn)
 
@@ -57,7 +59,7 @@ OpenList-Worker — это официальный порт проекта [OpenL
 
 ### Агрегация хранилищ
 
-Встроено **78 драйверов хранилищ**, готовых к монтированию различных бэкендов хранилищ:
+Встроено **драйверов хранилищ**, готовых к монтированию различных бэкендов хранилищ:
 
 - **Отечественные облачные диски**: Aliyundrive (Open/Share), Quark (Open/UC TV), Baidu Netdisk (Альбом), 115 (Open/Share), 123 Pan (Open/Share), Tianyi Cloud (189/PC/TV), China Mobile Cloud (139/Hecaiyun), Wopan, Thunder, Tencent Weiyun, Lanzou, PikPak (Share), Doubao, Guangyapan, Chaoxing Group, Lenovo NAS Share, Teambition, WPS Cloud, Alibaba Docs, HalalCloud, MediaTrack и др.
 - **Международные облачные диски**: Google Drive (Альбом), OneDrive (App/ShareLink), Dropbox, MEGA, MediaFire, Proton Drive, Yandex Disk, Degoo, Bunny Storage, TeraBox и др.
@@ -88,7 +90,7 @@ OpenList-Worker — это официальный порт проекта [OpenL
 ### Развёртывание на платформах
 
 - **Платформы выполнения**: Cloudflare Workers, Tencent Cloud EdgeOne Makers, Vercel, Serverless и контейнерные среды Node.js.
-- **Хранение данных**: Cloudflare D1 (SQLite) как основное, также поддерживаются MySQL, MariaDB, PostgreSQL, SQL Server.
+- **Хранение данных**: Cloudflare D1 (SQLite) как основное, также поддерживаются MySQL (Node.js).
 - **Постоянный кэш**: Cloudflare KV / EdgeOne Blob (необязательно) для сохранения конфигурации и кэширования.
 - **Развёртывание в один клик**: поддержка кнопок развёртывания в один клик + инициализация на EdgeOne, Cloudflare Workers и других платформах.
 
@@ -98,7 +100,7 @@ OpenList-Worker — это официальный порт проекта [OpenL
 
 ### Предварительные требования
 
-- Node.js 18+ (рекомендуется pnpm)
+- Node.js 22.13+ (рекомендуется pnpm)
 - Учётная запись Cloudflare (для развёртывания на Workers)
 
 ### Локальная разработка
@@ -134,15 +136,15 @@ pnpm run deploy:worker
 
 - **Среда выполнения**: Cloudflare Workers (Edge Computing)
 - **Веб-фреймворк**: Hono.js
-- **База данных**: Cloudflare D1 (SQLite) / поддержка MySQL, MariaDB, PostgreSQL, SQL Server
+- **База данных**: Cloudflare D1 (SQLite) / поддержка MySQL (Node.js)
 - **Кэш**: Cloudflare KV (необязательно)
 - **Язык**: TypeScript
 - **Инструменты сборки**: Wrangler, esbuild
 
 ### Фронтенд
 
-- **Фреймворк**: React 19 + TypeScript
-- **UI-библиотеки**: Ant Design / Material-UI
+- **Фреймворк**: SolidJS + TypeScript
+- **UI-библиотеки**: Hope UI
 - **Инструмент сборки**: Vite
 
 ---

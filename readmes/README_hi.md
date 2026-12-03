@@ -1,8 +1,10 @@
+# OpenList-Worker
+
 <div align="center">
   <img src="https://raw.githubusercontent.com/OpenListTeam/Logo/main/logo.svg" width="128" height="128" alt="logo" />
 
   <p><em>OpenList एक सुविधा-संपन्न निर्देशिका सूची उपकरण है जो दर्जनों क्लाउड ड्राइव माउंट करने और फ़ाइल पूर्वावलोकन/डाउनलोड/साझाकरण आदि का समर्थन करता है</em></p>
-  <p>यह रिपॉजिटरी आधिकारिक <a href="https://github.com/OpenListTeam/OpenList">OpenListTeam/OpenList</a> परियोजना का TypeScript + Serverless आर्किटेक्चर पोर्ट है</p>
+  <p>यह <a href="https://github.com/OpenListTeam/OpenList-Worker">OpenListTeam/OpenList-Worker</a> का फ़ोर्क है, जो OpenList का आधिकारिक सर्वरलेस TypeScript पोर्ट है। बैज और डिप्लॉयमेंट लिंक मूल परियोजना के हैं।</p>
   <p>Cloudflare Workers / EdgeOne Cloud Function / Alibaba Cloud ESA पर चलता है</p>
 
 <a href="https://github.com/OpenListTeam/OpenList-Worker/blob/main/LICENSE"><img src="https://img.shields.io/github/license/OpenListTeam/OpenList-Worker" alt="License" /></a>
@@ -21,7 +23,7 @@
 
 [Português](README_pt.md) | [Русский](README_ru.md) | [العربية](README_ar.md) | [Italiano](README_it.md) | हिन्दी | [Español](README_es.md)
 
-[अपस्ट्रीम परियोजना](https://github.com/OpenListTeam/OpenList) · [योगदान मार्गदर्शिका](https://github.com/OpenListTeam/OpenList-Worker/blob/main/CONTRIBUTING.md) · [आचार संहिता](https://github.com/OpenListTeam/OpenList-Worker/blob/main/CODE_OF_CONDUCT.md) · [लाइसेंस](./LICENSE)
+[अपस्ट्रीम परियोजना](https://github.com/OpenListTeam/OpenList) · [योगदान मार्गदर्शिका](https://github.com/OpenListTeam/OpenList-Worker/blob/main/CONTRIBUTING.md) · [लाइसेंस](../LICENSE)
 
 [🌎 वैश्विक डेमो](https://new.oplist.org) 　|　 [🇨🇳 चीन डेमो](https://new.oplist.org.cn)
 
@@ -57,7 +59,7 @@ OpenList-Worker आधिकारिक [OpenListTeam/OpenList](https://github.
 
 ### स्टोरेज एग्रीगेशन
 
-अंतर्निहित **78 स्टोरेज ड्राइवर**, विभिन्न स्टोरेज बैकएंड को तुरंत माउंट करने के लिए तैयार:
+अंतर्निहित **स्टोरेज ड्राइवर**, विभिन्न स्टोरेज बैकएंड को तुरंत माउंट करने के लिए तैयार:
 
 - **घरेलू क्लाउड ड्राइव**: Aliyundrive（ओपन प्लेटफ़ॉर्म/शेयर）、Quark（ओपन प्लेटफ़ॉर्म/UC TV）、Baidu Netdisk（एल्बम）、115（ओपन प्लेटफ़ॉर्म/शेयर）、123 Pan（ओपन प्लेटफ़ॉर्म/शेयर）、Tianyi Cloud（189/PC/TV）、China Mobile Cloud（139/Hecaiyun）、Wopan、Thunder、Tencent Weiyun、Lanzou、PikPak（शेयर）、Doubao、Guangyapan、Chaoxing Group、Lenovo NAS शेयर、Teambition、WPS Cloud、Alibaba Docs、HalalCloud、MediaTrack आदि
 - **अंतर्राष्ट्रीय क्लाउड ड्राइव**: Google Drive（एल्बम）、OneDrive（ऐप/शेयर लिंक）、Dropbox、MEGA、MediaFire、Proton Drive、Yandex Disk、Degoo、Bunny Storage、TeraBox आदि
@@ -88,7 +90,7 @@ OpenList-Worker आधिकारिक [OpenListTeam/OpenList](https://github.
 ### प्लेटफ़ॉर्म तैनाती
 
 - **रनटाइम प्लेटफ़ॉर्म**: Cloudflare Workers、Tencent Cloud EdgeOne Makers、Vercel、Serverless और Node.js कंटेनर वातावरण।
-- **डेटा स्टोरेज**: Cloudflare D1（SQLite）प्राथमिक, साथ ही MySQL、MariaDB、PostgreSQL、SQL Server का समर्थन करता है।
+- **डेटा स्टोरेज**: Cloudflare D1（SQLite）प्राथमिक, साथ ही MySQL (Node.js) का समर्थन करता है।
 - **स्थायी कैश**: Cloudflare KV / EdgeOne Blob（वैकल्पिक）, कॉन्फ़िगरेशन स्थायित्व और कैशिंग के लिए।
 - **एक-क्लिक तैनाती**: EdgeOne、Cloudflare Workers और अन्य प्लेटफ़ॉर्म पर एक-क्लिक तैनाती बटन + प्रारंभिकरण का समर्थन करता है।
 
@@ -98,7 +100,7 @@ OpenList-Worker आधिकारिक [OpenListTeam/OpenList](https://github.
 
 ### पूर्वापेक्षाएँ
 
-- Node.js 18+（pnpm अनुशंसित）
+- Node.js 22.13+（pnpm अनुशंसित）
 - Cloudflare खाता（Workers पर तैनात करने के लिए）
 
 ### स्थानीय विकास
@@ -134,15 +136,15 @@ pnpm run deploy:worker
 
 - **रनटाइम वातावरण**: Cloudflare Workers（Edge Computing）
 - **वेब फ्रेमवर्क**: Hono.js
-- **डेटाबेस**: Cloudflare D1（SQLite）/ MySQL、MariaDB、PostgreSQL、SQL Server का समर्थन करता है
+- **डेटाबेस**: Cloudflare D1（SQLite）/ MySQL (Node.js) का समर्थन करता है
 - **कैश**: Cloudflare KV（वैकल्पिक）
 - **भाषा**: TypeScript
 - **बिल्ड टूल**: Wrangler、esbuild
 
 ### फ्रंटएंड
 
-- **फ्रेमवर्क**: React 19 + TypeScript
-- **UI लाइब्रेरी**: Ant Design / Material-UI
+- **फ्रेमवर्क**: SolidJS + TypeScript
+- **UI लाइब्रेरी**: Hope UI
 - **बिल्ड टूल**: Vite
 
 ---
